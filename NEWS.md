@@ -1,5 +1,6 @@
 # econagent (development version)
 
+* Updated the maintainer email address to dev@uchidamizuki.com.
 * econagent now requires R >= 4.1.0, since it uses the native pipe and lambda syntax (#5).
 
 * `goods_consume_recursively()`, `goods_produce_recursively()` and `goods_reprice_recursively()` no longer fail when the values contain zeros; zero elements are now kept fixed at zero (#12).

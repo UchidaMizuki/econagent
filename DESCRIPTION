@@ -3,7 +3,7 @@ Type: Package
 Title: Utility Functions and Composite Goods in Economics
 Version: 0.1.0.9000
 Authors@R: 
-    person("Mizuki", "Uchida", , "uchidamizuki@vivaldi.net", role = c("aut", "cre"))
+    person("Mizuki", "Uchida", , "dev@uchidamizuki.com", role = c("aut", "cre"))
 Description: Provides utility functions and composite goods for building 
     economic models.
 License: MIT + file LICENSE
