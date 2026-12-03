@@ -13,7 +13,7 @@ util_linear(efficiency = NA_real_, weights = double())
 \item{weights}{A numeric vector of weight parameters. By default, \code{double()}.}
 }
 \value{
-A \code{util_linear} object.
+A \code{econ_util_linear} object.
 }
 \description{
 Linear utility function

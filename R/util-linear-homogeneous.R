@@ -8,15 +8,15 @@
 #' @param ... Parameters to be passed to `f`.
 #' @param class Name of subclass.
 #'
-#' @return A `util_linear_homogeneous` object.
+#' @return A `econ_util_linear_homogeneous` object.
 #'
 #' @export
 new_util_linear_homogeneous <- function(f, ..., class = character()) {
-  new_util(f, ..., class = c(class, "util_linear_homogeneous"))
+  new_util(f, ..., class = c(class, "econ_util_linear_homogeneous"))
 }
 
 #' @export
-util_demand_hicksian.util_linear_homogeneous <- function(
+util_demand_hicksian.econ_util_linear_homogeneous <- function(
   f,
   prices,
   utility,

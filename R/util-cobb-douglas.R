@@ -6,7 +6,7 @@
 #' Only linearly homogeneous functions (`sum(weights) == 1`) can be calibrated
 #' with [util_calibrate()]; the default empty `weights` are set by calibration.
 #'
-#' @return A `util_cobb_douglas` object.
+#' @return A `econ_util_cobb_douglas` object.
 #'
 #' @export
 util_cobb_douglas <- function(
@@ -25,20 +25,20 @@ util_cobb_douglas <- function(
       f,
       efficiency = efficiency,
       weights = weights,
-      class = "util_cobb_douglas"
+      class = "econ_util_cobb_douglas"
     )
   } else {
     new_util(
       f,
       efficiency = efficiency,
       weights = weights,
-      class = "util_cobb_douglas"
+      class = "econ_util_cobb_douglas"
     )
   }
 }
 
 #' @export
-util_gradient.util_cobb_douglas <- function(f, quantities, ...) {
+util_gradient.econ_util_cobb_douglas <- function(f, quantities, ...) {
   rlang::check_dots_empty()
 
   gradient_utility <- f$efficiency *
@@ -50,10 +50,10 @@ util_gradient.util_cobb_douglas <- function(f, quantities, ...) {
 }
 
 #' @export
-util_calibrate.util_cobb_douglas <- function(f, prices, quantities, ...) {
+util_calibrate.econ_util_cobb_douglas <- function(f, prices, quantities, ...) {
   rlang::check_dots_empty()
 
-  if (!inherits(f, "util_linear_homogeneous")) {
+  if (!inherits(f, "econ_util_linear_homogeneous")) {
     cli::cli_abort(
       "The utility function {.arg f} must be linearly homogeneous."
     )
@@ -70,7 +70,7 @@ util_calibrate.util_cobb_douglas <- function(f, prices, quantities, ...) {
 }
 
 #' @export
-util_demand_marshallian.util_cobb_douglas <- function(
+util_demand_marshallian.econ_util_cobb_douglas <- function(
   f,
   prices,
   income,
@@ -87,6 +87,6 @@ util_demand_marshallian.util_cobb_douglas <- function(
 }
 
 #' @export
-type_sum.util_cobb_douglas <- function(x) {
+type_sum.econ_util_cobb_douglas <- function(x) {
   "Cobb-Douglas"
 }

@@ -14,7 +14,7 @@ new_util_linear_homogeneous(f, ..., class = character())
 \item{class}{Name of subclass.}
 }
 \value{
-A \code{util_linear_homogeneous} object.
+A \code{econ_util_linear_homogeneous} object.
 }
 \description{
 A linearly homogeneous (homogeneous of degree one) utility function

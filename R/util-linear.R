@@ -4,7 +4,7 @@
 #' `NA_real_`.
 #' @param weights A numeric vector of weight parameters. By default, `double()`.
 #'
-#' @return A `util_linear` object.
+#' @return A `econ_util_linear` object.
 #'
 #' @export
 util_linear <- function(efficiency = NA_real_, weights = double()) {
@@ -19,19 +19,19 @@ util_linear <- function(efficiency = NA_real_, weights = double()) {
     f,
     efficiency = efficiency,
     weights = weights,
-    class = "util_linear"
+    class = "econ_util_linear"
   )
 }
 
 #' @export
-util_gradient.util_linear <- function(f, quantities, ...) {
+util_gradient.econ_util_linear <- function(f, quantities, ...) {
   rlang::check_dots_empty()
 
   f$efficiency * f$weights
 }
 
 #' @export
-util_demand_marshallian.util_linear <- function(
+util_demand_marshallian.econ_util_linear <- function(
   f,
   prices,
   income,
@@ -56,6 +56,6 @@ util_demand_marshallian.util_linear <- function(
 }
 
 #' @export
-type_sum.util_linear <- function(x) {
+type_sum.econ_util_linear <- function(x) {
   "Linear"
 }

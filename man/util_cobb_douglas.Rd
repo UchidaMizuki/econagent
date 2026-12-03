@@ -15,7 +15,7 @@ Only linearly homogeneous functions (\code{sum(weights) == 1}) can be calibrated
 with \code{\link[=util_calibrate]{util_calibrate()}}; the default empty \code{weights} are set by calibration.}
 }
 \value{
-A \code{util_cobb_douglas} object.
+A \code{econ_util_cobb_douglas} object.
 }
 \description{
 Cobb-Douglas utility function

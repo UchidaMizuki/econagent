@@ -21,7 +21,7 @@ test_that("Leontief utility works", {
   test_util_indirect_gradient(f, prices, income = income)
 })
 
-test_that("util_calibrate.util_leontief() resolves 0/0 weights to 0", {
+test_that("util_calibrate.econ_util_leontief() resolves 0/0 weights to 0", {
   expect_snapshot(
     f <- util_leontief() |>
       util_calibrate(prices = c(1, 1, 5), quantities = c(0, 0, 0))
@@ -29,7 +29,7 @@ test_that("util_calibrate.util_leontief() resolves 0/0 weights to 0", {
   expect_equal(f$weights, c(0, 0, 0))
 })
 
-test_that("util_calibrate.util_leontief() rejects negative quantities", {
+test_that("util_calibrate.econ_util_leontief() rejects negative quantities", {
   expect_snapshot(
     util_leontief() |>
       util_calibrate(prices = c(1, 1, 5), quantities = c(2, -2, 0)),
