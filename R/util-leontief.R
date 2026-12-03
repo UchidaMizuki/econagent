@@ -4,7 +4,7 @@
 #' `NA_real_`.
 #' @param weights A numeric vector of weight parameters. By default, `double()`.
 #'
-#' @return A `util_leontief` object.
+#' @return A `econ_util_leontief` object.
 #'
 #' @export
 util_leontief <- function(efficiency = NA_real_, weights = double()) {
@@ -19,12 +19,12 @@ util_leontief <- function(efficiency = NA_real_, weights = double()) {
     f,
     efficiency = efficiency,
     weights = weights,
-    class = "util_leontief"
+    class = "econ_util_leontief"
   )
 }
 
 #' @export
-util_gradient.util_leontief <- function(f, quantities, ...) {
+util_gradient.econ_util_leontief <- function(f, quantities, ...) {
   rlang::check_dots_empty()
 
   loc_min <- quantities / f$weights
@@ -42,7 +42,7 @@ util_gradient.util_leontief <- function(f, quantities, ...) {
 }
 
 #' @export
-util_calibrate.util_leontief <- function(f, prices, quantities, ...) {
+util_calibrate.econ_util_leontief <- function(f, prices, quantities, ...) {
   rlang::check_dots_empty()
 
   f$weights <- quantities / sum(quantities)
@@ -53,7 +53,7 @@ util_calibrate.util_leontief <- function(f, prices, quantities, ...) {
 }
 
 #' @export
-util_demand_marshallian.util_leontief <- function(
+util_demand_marshallian.econ_util_leontief <- function(
   f,
   prices,
   income,
@@ -70,7 +70,7 @@ util_demand_marshallian.util_leontief <- function(
 }
 
 #' @export
-util_demand_hicksian.util_leontief <- function(
+util_demand_hicksian.econ_util_leontief <- function(
   f,
   prices,
   utility,
@@ -88,6 +88,6 @@ util_demand_hicksian.util_leontief <- function(
 }
 
 #' @export
-type_sum.util_leontief <- function(x) {
+type_sum.econ_util_leontief <- function(x) {
   "Leontief"
 }

@@ -35,7 +35,7 @@ calibrated with \code{\link[=util_calibrate]{util_calibrate()}}.}
 of transformation.}
 }
 \value{
-A \code{util_cet} object.
+A \code{econ_util_cet} object.
 }
 \description{
 Constant elasticity of transformation (CET) function

@@ -1,4 +1,4 @@
-# util_calibrate.util_cobb_douglas() rejects negative quantities
+# util_calibrate.econ_util_cobb_douglas() rejects negative quantities
 
     Code
       util_calibrate(util_cobb_douglas(), prices = c(1, 1, 5), quantities = c(2, -2,

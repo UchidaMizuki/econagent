@@ -64,6 +64,6 @@ test_that("util_cet() validates `substitution`", {
   })
 })
 
-test_that("util_cet() inherits from util_ces", {
-  expect_s3_class(util_cet(2), c("util_cet", "util_ces"))
+test_that("util_cet() inherits from econ_util_ces", {
+  expect_s3_class(util_cet(2), c("econ_util_cet", "econ_util_ces"))
 })

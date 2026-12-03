@@ -2,25 +2,25 @@ util_trade_iceberg <- function(cost) {
   f <- function(quantities, cost) {
     quantities / cost
   }
-  new_util_linear_homogeneous(f, cost = cost, class = "util_trade_iceberg")
+  new_util_linear_homogeneous(f, cost = cost, class = "econ_util_trade_iceberg")
 }
 
 #' @export
-util_gradient.util_trade_iceberg <- function(f, quantities, ...) {
+util_gradient.econ_util_trade_iceberg <- function(f, quantities, ...) {
   rlang::check_dots_empty()
 
   1 / f$cost
 }
 
 #' @export
-util_calibrate.util_trade_iceberg <- function(f, prices, quantities, ...) {
+util_calibrate.econ_util_trade_iceberg <- function(f, prices, quantities, ...) {
   rlang::check_dots_empty()
 
   f
 }
 
 #' @export
-util_demand_marshallian.util_trade_iceberg <- function(
+util_demand_marshallian.econ_util_trade_iceberg <- function(
   f,
   prices,
   income,
@@ -37,13 +37,13 @@ util_demand_marshallian.util_trade_iceberg <- function(
 }
 
 #' @export
-util_price.util_trade_iceberg <- function(f, prices, quantities, ...) {
+util_price.econ_util_trade_iceberg <- function(f, prices, quantities, ...) {
   rlang::check_dots_empty()
 
   f$cost * prices
 }
 
 #' @export
-type_sum.util_trade_iceberg <- function(x) {
+type_sum.econ_util_trade_iceberg <- function(x) {
   "Iceberg trade cost"
 }

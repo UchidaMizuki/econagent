@@ -2,6 +2,7 @@
 
 * Updated the maintainer email address to dev@uchidamizuki.com.
 * econagent now requires R >= 4.1.0, since it uses the native pipe and lambda syntax (#5).
+* Classes of utility functions are renamed to share the `econ_` prefix of `econ_util`, e.g. `util_ces` is now `econ_util_ces`, and likewise for `util_cet`, `util_cobb_douglas`, `util_leontief`, `util_linear`, `util_linear_homogeneous` and `util_trade_iceberg`. Function names are unchanged.
 
 * `goods_consume_recursively()`, `goods_produce_recursively()` and `goods_reprice_recursively()` no longer fail when the values contain zeros; zero elements are now kept fixed at zero (#12).
 

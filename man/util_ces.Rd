@@ -35,7 +35,7 @@ calibrated with \code{\link[=util_calibrate]{util_calibrate()}}.}
 of substitution, not equal to \code{1}.}
 }
 \value{
-A \code{util_ces} object.
+A \code{econ_util_ces} object.
 }
 \description{
 Constant elasticity of substitution (CES) utility function

@@ -10,7 +10,7 @@
 #' @param efficiency A scalar numeric of efficiency parameter.
 #' @param weights A numeric vector of weights.
 #'
-#' @return A `util_ces` object.
+#' @return A `econ_util_ces` object.
 #'
 #' @name util_ces
 NULL
@@ -56,7 +56,7 @@ util_ces_impl <- function(
       homogeneity = homogeneity,
       efficiency = efficiency,
       weights = weights,
-      class = c(class, "util_ces")
+      class = c(class, "econ_util_ces")
     )
   } else {
     new_util(
@@ -65,7 +65,7 @@ util_ces_impl <- function(
       homogeneity = homogeneity,
       efficiency = efficiency,
       weights = weights,
-      class = c(class, "util_ces")
+      class = c(class, "econ_util_ces")
     )
   }
 }
@@ -88,7 +88,7 @@ util_ces2 <- function(
 }
 
 #' @export
-util_gradient.util_ces <- function(f, quantities, ...) {
+util_gradient.econ_util_ces <- function(f, quantities, ...) {
   rlang::check_dots_empty()
 
   gradient_utility <- f$efficiency *
@@ -103,10 +103,10 @@ util_gradient.util_ces <- function(f, quantities, ...) {
 }
 
 #' @export
-util_calibrate.util_ces <- function(f, prices, quantities, ...) {
+util_calibrate.econ_util_ces <- function(f, prices, quantities, ...) {
   rlang::check_dots_empty()
 
-  if (!inherits(f, "util_linear_homogeneous")) {
+  if (!inherits(f, "econ_util_linear_homogeneous")) {
     cli::cli_abort(
       "The utility function {.arg f} must be linearly homogeneous."
     )
@@ -123,7 +123,7 @@ util_calibrate.util_ces <- function(f, prices, quantities, ...) {
 }
 
 #' @export
-util_demand_marshallian.util_ces <- function(
+util_demand_marshallian.econ_util_ces <- function(
   f,
   prices,
   income,
@@ -168,13 +168,13 @@ util_demand_marshallian.util_ces <- function(
 }
 
 #' @export
-type_sum.util_ces <- function(x) {
+type_sum.econ_util_ces <- function(x) {
   "CES"
 }
 
 #' @export
-obj_sum.util_ces <- function(x) {
-  if (inherits(x, "util_linear_homogeneous")) {
+obj_sum.econ_util_ces <- function(x) {
+  if (inherits(x, "econ_util_linear_homogeneous")) {
     paste0(type_sum(x), "(", big_mark(x$substitution), ")")
   } else {
     paste0(

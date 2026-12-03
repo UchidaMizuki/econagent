@@ -1,4 +1,4 @@
-# util_calibrate.util_ces() rejects negative quantities
+# util_calibrate.econ_util_ces() rejects negative quantities
 
     Code
       util_calibrate(util_ces(substitution = 0.5), prices = c(1, 1, 5), quantities = c(

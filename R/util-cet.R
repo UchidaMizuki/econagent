@@ -10,7 +10,7 @@
 #' @param efficiency A scalar numeric of efficiency parameter.
 #' @param weights A numeric vector of weights.
 #'
-#' @return A `util_cet` object.
+#' @return A `econ_util_cet` object.
 #'
 #' @name util_cet
 NULL
@@ -30,7 +30,7 @@ util_cet <- function(
     homogeneity = homogeneity,
     efficiency = efficiency,
     weights = weights,
-    class = "util_cet"
+    class = "econ_util_cet"
   )
 }
 
@@ -52,6 +52,6 @@ util_cet2 <- function(
 }
 
 #' @export
-type_sum.util_cet <- function(x) {
+type_sum.econ_util_cet <- function(x) {
   "CET"
 }
