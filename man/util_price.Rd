@@ -4,20 +4,29 @@
 \alias{util_price}
 \title{Price function}
 \usage{
-util_price(f, prices, quantities, ...)
+util_price(f, prices, gradient = FALSE, ...)
 }
 \arguments{
-\item{f}{A \code{econ_util} object.}
+\item{f}{A linearly homogeneous \code{econ_util} object.}
 
 \item{prices}{A numeric vector of prices.}
 
-\item{quantities}{A numeric vector of quantities.}
+\item{gradient}{Logical input to return the gradient. By default, \code{FALSE}.}
 
 \item{...}{Additional arguments.}
 }
 \value{
-A numeric scalar of price.
+When \code{gradient = FALSE}, a scalar numeric of price. When
+\code{gradient = TRUE}, a numeric vector of gradients of price related to
+prices.
 }
 \description{
 \ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#experimental}{\figure{lifecycle-experimental.svg}{options: alt='[Experimental]'}}}{\strong{[Experimental]}}
+}
+\details{
+The price function (unit cost function) of a linearly homogeneous function
+\code{f}, i.e. the minimum expenditure to obtain one unit of \code{f}. For CET
+functions, it is the maximum revenue per unit of \code{f}. By Shephard's lemma,
+its gradient is the Hicksian demand at \code{utility = 1}, and its Hessian is
+\code{util_demand_hicksian(f, prices, utility = 1, gradient = TRUE)}.
 }
