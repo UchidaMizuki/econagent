@@ -1,5 +1,7 @@
 # econagent (development version)
 
+* `util_price()` is now the price function (unit cost function) of a linearly homogeneous function, `util_price(f, prices, gradient = FALSE)`, computed as the expenditure at `utility = 1`. Its gradient is the Hicksian demand at `utility = 1` (Shephard's lemma). The `quantities` argument is removed, and non-linearly homogeneous functions now give an error. For CET functions, it gives the unit revenue.
+
 * Updated the maintainer email address to dev@uchidamizuki.com.
 * econagent now requires R >= 4.1.0, since it uses the native pipe and lambda syntax (#5).
 * Classes of utility functions are renamed to share the `econ_` prefix of `econ_util`, e.g. `util_ces` is now `econ_util_ces`, and likewise for `util_cet`, `util_cobb_douglas`, `util_leontief`, `util_linear`, `util_linear_homogeneous` and `util_trade_iceberg`. Function names are unchanged.

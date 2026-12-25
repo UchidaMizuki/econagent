@@ -193,21 +193,30 @@ util_indirect <- function(f, prices, income, gradient = FALSE, ...) {
 #'
 #' `r lifecycle::badge("experimental")`
 #'
-#' @param f A `econ_util` object.
+#' The price function (unit cost function) of a linearly homogeneous function
+#' `f`, i.e. the minimum expenditure to obtain one unit of `f`. For CET
+#' functions, it is the maximum revenue per unit of `f`. By Shephard's lemma,
+#' its gradient is the Hicksian demand at `utility = 1`, and its Hessian is
+#' `util_demand_hicksian(f, prices, utility = 1, gradient = TRUE)`.
+#'
+#' @param f A linearly homogeneous `econ_util` object.
 #' @param prices A numeric vector of prices.
-#' @param quantities A numeric vector of quantities.
+#' @param gradient Logical input to return the gradient. By default, `FALSE`.
 #' @param ... Additional arguments.
 #'
-#' @return A numeric scalar of price.
+#' @return When `gradient = FALSE`, a scalar numeric of price. When
+#' `gradient = TRUE`, a numeric vector of gradients of price related to
+#' prices.
 #'
 #' @export
-util_price <- function(f, prices, quantities, ...) {
-  UseMethod("util_price")
-}
+util_price <- function(f, prices, gradient = FALSE, ...) {
+  if (!inherits(f, "econ_util_linear_homogeneous")) {
+    cli::cli_abort(
+      "The utility function {.arg f} must be linearly homogeneous."
+    )
+  }
 
-#' @export
-util_price.econ_util <- function(f, prices, quantities, ...) {
-  sum(prices * quantities) / f(quantities, ...)
+  util_expenditure(f, prices, utility = 1, gradient = gradient, ...)
 }
 
 #' @export

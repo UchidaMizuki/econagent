@@ -37,13 +37,6 @@ util_demand_marshallian.econ_util_trade_iceberg <- function(
 }
 
 #' @export
-util_price.econ_util_trade_iceberg <- function(f, prices, quantities, ...) {
-  rlang::check_dots_empty()
-
-  f$cost * prices
-}
-
-#' @export
 type_sum.econ_util_trade_iceberg <- function(x) {
   "Iceberg trade cost"
 }

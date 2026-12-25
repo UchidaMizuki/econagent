@@ -56,9 +56,9 @@ goods_compose <- function(data, utility, node = NULL) {
         purrr::pmap(\(utility, prices, quantities) {
           util_calibrate(utility, prices, quantities)
         }),
-      price = list(.data$utility, .data$prices, .data$quantities) |>
-        purrr::pmap_dbl(\(utility, prices, quantities) {
-          util_price(utility, prices, quantities)
+      price = list(.data$utility, .data$prices) |>
+        purrr::pmap_dbl(\(utility, prices) {
+          util_price(utility, prices)
         }),
       quantity = list(.data$utility, .data$quantities) |>
         purrr::pmap_dbl(\(utility, quantities) {
